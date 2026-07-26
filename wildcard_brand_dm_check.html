@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Collabin — The Brand DM Check</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-dark:#14131C; --bg-card:#1E1D29; --bg-card-2:#252336;
+    --yellow:#FFC857; --pink:#FF5C8A; --lav:#B8A9FF;
+    --text:#F7F5F2; --muted:#A6A3B8; --line:rgba(247,245,242,0.08);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--bg-dark); color:var(--text); font-family:'Inter',sans-serif; line-height:1.5; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1160px; margin:0 auto; padding:56px 32px 60px;}
+  .brandrow{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;}
+  .logo{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:22px; letter-spacing:-0.02em;}
+  .logo span{color:var(--pink);}
+  .tag{font-size:13px; color:var(--muted);}
+  h1{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:40px; letter-spacing:-0.02em; margin:26px 0 10px;}
+  .concept{font-size:15px; color:var(--muted); max-width:660px; margin-bottom:8px;}
+  .meta-row{display:flex; gap:10px; flex-wrap:wrap; margin:18px 0 46px;}
+  .pill{font-family:'Space Grotesk',sans-serif; font-size:11.5px; font-weight:600; color:var(--yellow);
+    border:1px solid rgba(255,200,87,0.3); border-radius:100px; padding:6px 13px;}
+  .section-label{font-family:'Space Grotesk',sans-serif; font-size:12px; font-weight:600; color:var(--muted);
+    text-transform:uppercase; letter-spacing:0.1em; margin:48px 0 18px;}
+
+  /* Chain / flow diagram */
+  .flow{display:grid; grid-template-columns:repeat(3,1fr); gap:0; align-items:stretch; margin-bottom:10px;}
+  .flow-step{background:var(--bg-card); border:1px solid var(--line); border-radius:18px; padding:24px; position:relative;}
+  .flow-num{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:12px; color:var(--bg-dark);
+    background:var(--yellow); width:26px; height:26px; border-radius:8px; display:flex; align-items:center; justify-content:center; margin-bottom:14px;}
+  .flow-step h3{font-family:'Space Grotesk',sans-serif; font-size:15.5px; font-weight:600; margin-bottom:8px;}
+  .flow-step p{font-size:12.5px; color:var(--muted);}
+  .flow-arrow{display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:20px; padding:0 6px;}
+  .flow-wrap{display:grid; grid-template-columns:1fr auto 1fr auto 1fr; gap:6px; margin-bottom:56px;}
+
+  /* Phone mockup - DM invite */
+  .split{display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px; align-items:center; margin-bottom:60px;}
+  .phone-stage{display:flex; justify-content:center;}
+  .phone{width:280px; background:#0B0B10; border-radius:36px; padding:13px;
+    box-shadow:0 30px 70px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.04); position:relative;}
+  .notch{position:absolute; top:13px; left:50%; transform:translateX(-50%); width:100px; height:20px; background:#0B0B10; border-radius:12px; z-index:2;}
+  .screen{background:linear-gradient(180deg,#1c1c26,#141319); border-radius:24px; overflow:hidden;}
+  .ig-header{display:flex; align-items:center; gap:10px; padding:34px 14px 12px; border-bottom:1px solid var(--line);}
+  .avatar{width:32px; height:32px; border-radius:50%; background:linear-gradient(135deg,var(--pink),var(--lav));
+    display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:12px;}
+  .ig-name{font-size:12.5px; font-weight:600;}
+  .ig-status{font-size:10px; color:var(--muted);}
+  .chat{padding:14px 12px 18px; display:flex; flex-direction:column; gap:9px; min-height:300px;}
+  .bubble{background:var(--bg-card-2); border-radius:15px 15px 15px 4px; padding:10px 12px; font-size:11.6px; line-height:1.5; max-width:90%; box-shadow:0 4px 14px rgba(0,0,0,0.2);}
+  .badge-line{display:inline-block; margin-top:4px; font-size:10px; font-weight:700; color:var(--yellow); background:rgba(255,200,87,0.12); padding:3px 9px; border-radius:100px;}
+
+  .split-copy h2{font-family:'Space Grotesk',sans-serif; font-size:24px; font-weight:700; margin-bottom:14px; letter-spacing:-0.01em;}
+  .split-copy p{font-size:14px; color:var(--muted); margin-bottom:14px; max-width:440px;}
+  .split-copy ul{padding-left:18px; margin-bottom:10px;}
+  .split-copy li{font-size:13.5px; color:var(--text); margin-bottom:8px;}
+
+  /* Reel storyboard mini */
+  .mini-board{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:10px;}
+  .mini-scene{background:var(--bg-card); border:1px solid var(--line); border-radius:16px; padding:16px; }
+  .mini-scene .num{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:10px; color:var(--yellow); margin-bottom:8px;}
+  .mini-scene h4{font-family:'Space Grotesk',sans-serif; font-size:13px; font-weight:600; margin-bottom:6px;}
+  .mini-scene p{font-size:11.5px; color:var(--muted); line-height:1.5;}
+
+  .footer{display:flex; align-items:center; justify-content:space-between; border-top:1px solid var(--line);
+    padding-top:24px; margin-top:50px; font-size:12.5px; color:var(--muted);}
+  .footer strong{color:var(--text);}
+
+  @media (max-width:860px){
+    .flow-wrap{grid-template-columns:1fr;}
+    .flow-arrow{transform:rotate(90deg); padding:6px 0;}
+    .split{grid-template-columns:1fr;}
+    .mini-board{grid-template-columns:1fr 1fr;}
+    h1{font-size:28px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brandrow">
+    <div class="logo">Colla<span>bin</span></div>
+    <div class="tag">Wildcard · Track E</div>
+  </div>
+
+  <h1>The Brand DM Check</h1>
+  <p class="concept">A peer-driven trend built from something only a real creator can film: opening their actual Collabin match notifications on camera. Outreach seeds it with a hand-picked founding cohort — the reel is what makes it spread.</p>
+  <div class="meta-row">
+    <span class="pill">🎯 Founding 20 creators</span>
+    <span class="pill">🔗 Outreach → Reel → Tag chain</span>
+    <span class="pill">✅ Self-filtering by design</span>
+  </div>
+
+  <div class="section-label">How it works</div>
+  <div class="flow-wrap">
+    <div class="flow-step">
+      <div class="flow-num">1</div>
+      <h3>Seed</h3>
+      <p>Personally invite 20 real micro-creators as "Founding Creators" — not a mass DM blast, a curated, exclusive ask. Each is fast-tracked a genuine brand match within 48 hours.</p>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">
+      <div class="flow-num">2</div>
+      <h3>Film</h3>
+      <p>Each films "The Brand DM Check" — opening their real notifications, reacting genuinely — then tags 2–3 creator friends to check theirs.</p>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">
+      <div class="flow-num">3</div>
+      <h3>Spread</h3>
+      <p>Tagged creators are peers, not a general audience — so the chain stays inside the exact crowd Collabin needs, and each new join can film their own.</p>
+    </div>
+  </div>
+
+  <div class="split">
+    <div class="phone-stage">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="screen">
+          <div class="ig-header">
+            <div class="avatar">CB</div>
+            <div><div class="ig-name">Collabin</div><div class="ig-status">Active now</div></div>
+          </div>
+          <div class="chat">
+            <div class="bubble">Hey Zara — putting together our first Founding Creator cohort, 20 spots, and your food content is exactly the vibe we need 🍜</div>
+            <div class="bubble">You'd get a guaranteed brand match this week + a Founding Creator badge on your profile.<br><span class="badge-line">★ Founding Creator</span></div>
+            <div class="bubble">No pressure either way — just wanted you to hear it directly before we open it up wider.</div>
+            <div class="timestamp" style="font-size:9.5px;color:var(--muted);text-align:center;">Seen · 1m</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="split-copy">
+      <h2>Phase 1 — The invite</h2>
+      <p>This is personal outreach, but reframed: not "please sign up," but "you're one of 20 we picked." Exclusivity does two jobs at once —</p>
+      <ul>
+        <li>It raises reply rate, since it doesn't read as a cold ask</li>
+        <li>It pre-selects for quality — you're choosing creators you've already vetted, not whoever clicks first</li>
+      </ul>
+      <p>Each Founding Creator is guaranteed a real match before filming, so the reel that follows isn't staged — it's their actual first Collabin moment.</p>
+    </div>
+  </div>
+
+  <div class="section-label">Phase 2 — The reel (per creator, ~20 seconds)</div>
+  <div class="mini-board">
+    <div class="mini-scene">
+      <div class="num">0–5s</div>
+      <h4>Open the app on camera</h4>
+      <p>"okay let's see if I actually got picked" — genuine curiosity, unscripted tone.</p>
+    </div>
+    <div class="mini-scene">
+      <div class="num">5–12s</div>
+      <h4>Real reaction</h4>
+      <p>Notification reveals the match — rate, brand niche, deliverable. Reaction is unfiltered.</p>
+    </div>
+    <div class="mini-scene">
+      <div class="num">12–17s</div>
+      <h4>The badge</h4>
+      <p>Founding Creator badge shown on profile — the status marker other creators want too.</p>
+    </div>
+    <div class="mini-scene">
+      <div class="num">17–20s</div>
+      <h4>Tag 2–3 friends</h4>
+      <p>"tagging you to go check yours 👀" — on-screen @ tags, chain continues.</p>
+    </div>
+  </div>
+
+  <div class="section-label">Phase 1b — The Anchor (runs parallel to the Founding 20)</div>
+  <div class="split">
+    <div class="split-copy">
+      <h2>One bigger name, own style</h2>
+      <p>One recognizable, reachable creator — a tier above the Founding 20, not a celebrity — films their own version of The Brand DM Check in their own editing style. Their job is reach and credibility on top of the chain, not the chain itself.</p>
+      <ul>
+        <li>Approached in Week 1, in parallel with the Founding 20 — never blocks launch</li>
+        <li>Full creative freedom on execution; only the beats (open app → real match → tag friends) are fixed</li>
+        <li>Tracked on a separate referral link — reach/credibility metric, not counted the same as chain quality sign-ups, since their audience skews consumer over creator</li>
+      </ul>
+    </div>
+    <div class="phone-stage">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="screen">
+          <div class="ig-header">
+            <div class="avatar">CB</div>
+            <div><div class="ig-name">Collabin</div><div class="ig-status">Active now</div></div>
+          </div>
+          <div class="chat">
+            <div class="bubble">Hi Hamza — been following your content for a while, loved the recent breakdown you did on brand partnerships going wrong.</div>
+            <div class="bubble">We're launching Collabin's Founding Creator push and would love you to be the one bigger name attached — full creative control, your own style, flat fee, no long-term exclusivity.</div>
+            <div class="bubble">Would a quick 10-min call this week work to walk you through it?</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">Objection handling</div>
+  <div class="mini-board">
+    <div class="mini-scene">
+      <div class="num">FOUNDING 20</div>
+      <h4>"Never heard of this app"</h4>
+      <p>Lead with exclusivity + the guaranteed real match — low risk, no cost, no obligation to accept future deals.</p>
+    </div>
+    <div class="mini-scene">
+      <div class="num">FOUNDING 20</div>
+      <h4>"Don't have time to film"</h4>
+      <p>Reel is 20 seconds, phone-only, one take — positioned as effort-free, not a production ask.</p>
+    </div>
+    <div class="mini-scene">
+      <div class="num">ANCHOR</div>
+      <h4>"What's in it for me / payment?"</h4>
+      <p>Transparent flat fee upfront, no ambiguity — plus early positioning on a platform built specifically for creators like them.</p>
+    </div>
+    <div class="mini-scene">
+      <div class="num">ANCHOR</div>
+      <h4>"I need creative control"</h4>
+      <p>Only the beats are fixed (open app, real reaction, tag friends) — tone, edit, style are entirely theirs.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div><strong>Collabin</strong> — where brands find creators.</div>
+    <div>Founding Creator cohort + 1 Anchor · Week 1 seed, Week 2–3 chain</div>
+  </div>
+
+</div>
+</body>
+</html>
